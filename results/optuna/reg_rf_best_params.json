@@ -1,0 +1,6 @@
+{
+  "n_estimators": 153,
+  "max_depth": 16,
+  "min_samples_split": 14,
+  "_best_value": 0.5975079105627353
+}

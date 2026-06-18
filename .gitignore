@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw data — never commit animal-level measurements
+*.xlsx
+data/
+
+# Virtual environments
+.venv/
+venv/
+env/

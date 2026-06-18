@@ -1,0 +1,7 @@
+{
+  "n_estimators": 201,
+  "learning_rate": 0.01645898994030868,
+  "max_depth": 6,
+  "min_child_weight": 6,
+  "_best_value": 0.8140521114106021
+}
