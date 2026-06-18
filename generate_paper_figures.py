@@ -175,13 +175,12 @@ def figure2(all_preds, save_path="figures/paper/Figure2_real_vs_predicted.png"):
 # ── FIGURE 3 — R², MSE, RMSE, Error% over real values ────────────────────────
 def rolling_metrics(y_true, y_pred, window_ml=200):
     """
-    Reproduce original paper Figure 3 exactly.
     For each unique actual value val, take all points where val <= real <= val+200 mL,
-    compute Pearson r (labelled R² in paper), MSE, RMSE, and mean absolute % error.
+    compute Pearson r (labelled R²), MAE (mL), RMSE (mL), and mean absolute % error.
     """
     unique_vals = np.unique(y_true)
     x_vals = []
-    r2_vals, mse_vals, rmse_vals, err_vals = [], [], [], []
+    r2_vals, mae_vals, rmse_vals, err_vals = [], [], [], []
 
     for val in unique_vals:
         mask = (y_true >= val) & (y_true <= val + window_ml)
@@ -194,32 +193,32 @@ def rolling_metrics(y_true, y_pred, window_ml=200):
         except Exception:
             continue
         mse = mean_squared_error(yt_w, yp_w)
+        mae = np.mean(np.abs(yt_w - yp_w))
         valid = yt_w > 0
         if valid.sum() == 0:
             continue
         err = np.mean(np.abs(yt_w[valid] - yp_w[valid]) / yt_w[valid]) * 100
         x_vals.append(val)
         r2_vals.append(r)
-        mse_vals.append(mse)
+        mae_vals.append(mae)
         rmse_vals.append(np.sqrt(mse))
         err_vals.append(err)
 
     x = np.array(x_vals)
-    return x, np.array(r2_vals), np.array(mse_vals), np.array(rmse_vals), np.array(err_vals)
+    return x, np.array(r2_vals), np.array(mae_vals), np.array(rmse_vals), np.array(err_vals)
 
 
 def figure3(all_preds, save_path="figures/paper/Figure3_metrics_over_real_values.png"):
     """
-    2×2 grid: R², MSE, RMSE (mL), Error% as function of actual blood loss.
-    Matches paper Figure 3.
+    2×2 grid: R², MAE (mL), RMSE (mL), Error% as function of actual blood loss.
     """
     fig, axes = plt.subplots(2, 2, figsize=(16, 12))
     fig.patch.set_facecolor("white")
     panel_labels = ["A.", "B.", "C.", "D."]
     titles = [
-        "R² (Pearson r) over Real Values (Depletion mL)",
-        "MSE over Real Values (Depletion mL)",
-        "RMSE over Real Values (Depletion mL)",
+        "R² over Real Values (Depletion mL)",
+        "MAE (mL) over Real Values (Depletion mL)",
+        "RMSE (mL) over Real Values (Depletion mL)",
         "Error (%) over Real Values (Depletion mL)",
     ]
 
@@ -232,8 +231,8 @@ def figure3(all_preds, save_path="figures/paper/Figure3_metrics_over_real_values
         ax.set_xlabel("Real Values (Depletion mL)", fontsize=11)
 
     axes[0,0].set_ylabel("R²",        fontsize=11)
-    axes[0,1].set_ylabel("MSE",       fontsize=11)
-    axes[1,0].set_ylabel("RMSE",      fontsize=11)
+    axes[0,1].set_ylabel("MAE (mL)",  fontsize=11)
+    axes[1,0].set_ylabel("RMSE (mL)", fontsize=11)
     axes[1,1].set_ylabel("Error (%)", fontsize=11)
 
     legend_handles = []
